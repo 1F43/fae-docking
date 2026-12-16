@@ -1,0 +1,6 @@
+# Lists files omitted from the published package.
+
+coverage/
+*.tgz
+*.tsbuildinfo
+src/**/__tests__/

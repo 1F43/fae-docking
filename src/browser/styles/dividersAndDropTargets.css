@@ -1,0 +1,84 @@
+/** Controls hover feedback, selection feedback, and disabled states for dividers and drop targets. */
+
+.ui-browser-divider {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  contain: strict;
+  touch-action: none;
+  z-index: 10;
+}
+.ui-browser-divider[aria-orientation='vertical'] {
+  cursor: ew-resize;
+}
+.ui-browser-divider[aria-orientation='horizontal'] {
+  cursor: ns-resize;
+}
+.dock-aligned-grip > .dock-splitter:not([aria-disabled='true']):not([data-active]):hover {
+  background-image: linear-gradient(var(--ui-panel-hover), var(--ui-panel-hover));
+}
+.dock-aligned-grip > .dock-splitter[data-active] {
+  background-image: linear-gradient(var(--ui-panel-pressed), var(--ui-panel-pressed));
+}
+.ui-browser-divider[aria-disabled='true'] {
+  cursor: default;
+}
+.ui-group-drop-region {
+  inset: 0;
+  z-index: var(--dock-group-drop-z-index);
+}
+.ui-group-drop-region[data-side='left'] {
+  right: 50%;
+}
+.ui-group-drop-region[data-side='right'] {
+  left: 50%;
+}
+.ui-group-drop-region[data-side='top'] {
+  bottom: 50%;
+}
+.ui-group-drop-region[data-side='bottom'] {
+  top: 50%;
+}
+.ui-group-drop-region > .dock-drop-preview {
+  --dock-drop-color: var(--dock-overlay-color, var(--ui-tab-accent));
+  border-radius: var(--dock-drop-radius, var(--ui-card-radius));
+}
+.ui-browser-dock[data-gesture] {
+  user-select: none;
+}
+.dock-announcement {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ui-empty-workspace {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: var(--ui-tab-muted);
+}
+
+.ui-panel-scroll {
+  display: flex;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.ui-panel-scroll::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--dock-picker-shadow);
+}
+.ui-browser-dock :is([data-tab], [data-rail-tab], [data-bar]):is([data-dock-highlighted], [data-ui-highlight]) {
+  background-color: var(--dock-arrival-tint);
+}
+.ui-panel-scroll[data-dock-highlighted]::after { opacity: 1; }

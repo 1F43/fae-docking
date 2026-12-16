@@ -1,0 +1,168 @@
+/** Controls hover feedback, selection feedback, and overflow for floating panels. */
+
+.ui-panel-host:is([data-floating], [data-flyout]) {
+  border: var(--border-width) solid var(--ui-panel-border);
+  box-shadow: var(--ui-card-shadow);
+}
+.ui-panel-host[data-floating] { border-radius: var(--ui-card-radius); }
+.ui-panel-host[data-flyout] { border-radius: var(--dock-control-radius); }
+.ui-panel-host[data-floating] > header {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.ui-panel-host[data-floating][data-float-clipped] {
+  clip-path: var(--ui-float-clip);
+}
+.ui-panel-host[data-floating][data-float-clipped] > header {
+  margin-left: var(--ui-float-left);
+  margin-right: var(--ui-float-right);
+  overflow: clip;
+}
+.ui-browser-dock [data-header-position='bottom'][data-floating][data-float-clipped] > .ui-detached-header {
+  margin-block-end: var(--ui-float-bottom);
+}
+.ui-detached-header {
+  flex: 0 0 var(--dock-tab-height);
+}
+.ui-browser-dock button:is([data-window-action], .ui-pin-button, .dock-button) {
+  position: relative;
+  width: var(--control-size-small);
+  min-width: var(--control-size-small);
+  height: 100%;
+  color: var(--ui-tab-muted);
+  border: 0;
+  background: transparent;
+}
+.ui-browser-dock button:is([data-window-action], .ui-pin-button, .dock-button):hover {
+  background: var(--ui-panel-hover);
+  color: var(--ui-text);
+}
+.dock-icon {
+  display: block;
+  width: var(--dock-icon-size, var(--icon-size-small));
+  height: var(--dock-icon-size, var(--icon-size-small));
+  flex: none;
+  pointer-events: none;
+}
+.ui-browser-dock :is([data-window-action], .ui-fold-button, .ui-group-handle, .ui-menu-trigger, .dock-button, .ui-pin-button, .ui-unpin-button) {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.ui-unpin-button .dock-icon path {
+  transform-origin: center;
+  transform: rotate(-45deg);
+}
+.ui-header-actions > :is(.ui-group-handle, .ui-menu-trigger, .ui-fold-button, .ui-unpin-button) {
+  width: var(--control-size-small);
+}
+.ui-floating-tabs {
+  min-width: 0;
+  margin-inline-end: auto;
+  align-self: stretch;
+}
+.ui-browser-dock button.ui-add-tab {
+  display: inline-grid;
+  place-items: center;
+  align-self: stretch;
+  width: var(--control-size-small);
+  flex: 0 0 var(--control-size-small);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ui-tab-muted);
+}
+.ui-browser-dock button.ui-add-tab:hover { background: var(--ui-panel-hover); }
+.ui-group-header:has(> .ui-add-tab) > .ui-tab-strip {
+  flex: 0 1 auto;
+}
+.ui-group-header > .ui-add-tab { margin-inline-end: auto; }
+.ui-edge-rail [data-rail-tab]:hover {
+  background: var(--ui-panel-hover);
+}
+.ui-header-placeholder { align-self: stretch; min-width: 0; }
+.ui-anchored-controls { position: absolute; pointer-events: auto; overflow: clip; }
+.ui-anchored-controls[hidden] { display: none; }
+.ui-panel-tools {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.dock-guides {
+  position: absolute;
+  z-index: var(--dock-guides-z-index);
+  pointer-events: none;
+  container-type: size;
+  --ui-guide-inset: var(--card-gap);
+}
+.ui-guide-pair {
+  position: absolute;
+  display: flex;
+  overflow: hidden;
+  color: var(--ui-text);
+  background: var(--ui-panel-surface);
+  box-shadow: var(--ui-card-shadow);
+  border: var(--border-width) solid var(--ui-panel-border);
+  border-radius: var(--dock-control-radius);
+}
+.ui-guide-pair:is([data-edge='left'], [data-edge='right']) {
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+}
+.ui-guide-pair:is([data-edge='top'], [data-edge='bottom']) {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.ui-guide-pair[data-edge='left'] { left: var(--ui-guide-inset); }
+.ui-guide-pair[data-edge='right'] { right: var(--ui-guide-inset); }
+.ui-guide-pair[data-edge='top'] { top: var(--ui-guide-inset); }
+.ui-guide-pair[data-edge='bottom'] { bottom: var(--ui-guide-inset); }
+.ui-guide-pair > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-guide-inset);
+  min-width: var(--ui-guide-size, var(--dock-guide-size));
+  min-height: var(--ui-guide-size, var(--dock-guide-size));
+  padding-inline: var(--ui-guide-inset);
+  pointer-events: auto;
+  cursor: grabbing;
+}
+.ui-guide-pair [data-active] {
+  background: var(--ui-panel-pressed);
+  box-shadow: inset 0 0 0 var(--indicator-width) var(--ui-tab-accent);
+}
+@container (max-width: 420px) or (max-height: 220px) {
+  .ui-guide-pair [data-guide] > span { display: none; }
+}
+.ui-workspace-drop {
+  position: absolute;
+  z-index: var(--dock-workspace-drop-z-index);
+  pointer-events: none;
+}
+.ui-workspace-drop[data-edge='top'] .ui-group-drop-region {
+  bottom: 70%;
+}
+.ui-workspace-drop[data-edge='bottom'] .ui-group-drop-region {
+  top: 70%;
+}
+.ui-workspace-drop[data-edge='left'] .ui-group-drop-region {
+  right: 70%;
+}
+.ui-workspace-drop[data-edge='right'] .ui-group-drop-region {
+  left: 70%;
+}
+.ui-workspace-drop[data-auto-hide]:is([data-edge='left'], [data-edge='right']) .ui-group-drop-region {
+  width: var(--dock-tab-height);
+}
+.ui-workspace-drop[data-auto-hide][data-edge='right'] .ui-group-drop-region {
+  left: auto;
+}
+.ui-workspace-drop[data-auto-hide]:is([data-edge='top'], [data-edge='bottom']) .ui-group-drop-region {
+  height: var(--dock-tab-height);
+}
+.ui-workspace-drop[data-auto-hide][data-edge='bottom'] .ui-group-drop-region {
+  top: auto;
+}

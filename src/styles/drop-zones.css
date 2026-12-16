@@ -1,0 +1,93 @@
+/** Controls overflow, layout, and text sizing for drop zones. */
+
+@import './theme.css';
+
+.dock-drop-region {
+  position: absolute;
+  z-index: var(--dock-drop-z-index);
+  pointer-events: none;
+}
+
+.dock-drop-region--center {
+  inset: 0;
+}
+
+.dock-drop-preview {
+  --dock-drop-color: var(--splitter-active-color, var(--clr-purple-a30, var(--accent-color)));
+  position: absolute;
+  inset: var(--dock-drop-inset, calc(var(--space-3) + var(--space-half)));
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  border: var(--indicator-width) solid color-mix(in srgb, var(--dock-drop-color) 72%, transparent);
+  border-radius: var(--dock-drop-radius, var(--card-radius, var(--corner-radius)));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--dock-drop-color) 15%, transparent), color-mix(in srgb, var(--dock-drop-color) 6%, transparent));
+  box-shadow: var(--dock-drop-preview-shadow,
+    inset 0 var(--border-width) 0 color-mix(in srgb, var(--dock-drop-color) 20%, transparent),
+    0 var(--space-2) var(--space-10) color-mix(in srgb, var(--dock-drop-color) 14%, transparent));
+  pointer-events: none;
+}
+
+.dock-drop-label {
+  box-sizing: border-box;
+  max-width: calc(100% - var(--space-6));
+  overflow: hidden;
+  padding: calc(var(--space-2) + var(--space-half)) var(--space-6);
+  border: var(--border-width) solid color-mix(in srgb, var(--dock-drop-color) 40%, transparent);
+  border-radius: var(--round-radius);
+  background: var(--clr-surface-a20, var(--surface-secondary));
+  box-shadow: var(--dock-drop-label-shadow,
+    0 var(--space-1) var(--space-5) color-mix(in srgb, var(--dock-drop-color) 14%, transparent));
+  color: var(--text-primary);
+  font: var(--font-weight-semibold) var(--font-size) var(--font-family-base);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.dock-freed-space {
+  position: relative;
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--dock-drop-min-height);
+}
+
+.dock-freed-space > .dock-drop-preview {
+  opacity: 0;
+}
+
+.dock-freed-space--active > .dock-drop-preview {
+  opacity: 1;
+}
+
+.dock-header-merge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--corner-radius);
+  cursor: copy;
+}
+
+.dock-header-merge--active {
+  border-color: var(--border-color);
+  background: var(--dock-highlight, var(--selection-highlight-bg));
+}
+
+.dock-header-merge-label {
+  padding: calc(var(--space-1) + var(--space-half)) var(--space-5);
+  border-radius: var(--round-radius);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font: var(--font-weight-semibold) var(--font-size) var(--font-family-base);
+  line-height: var(--line-height-tight);
+  user-select: none;
+}

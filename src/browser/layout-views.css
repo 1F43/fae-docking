@@ -1,0 +1,5 @@
+/** Loads splitter, accordion, and resize and layout styles used by this entry point. */
+
+@import '../styles/splitter.css';
+@import '@fae-suite/core/disclosure.css';
+@import './styles/resizeAndLayout.css';

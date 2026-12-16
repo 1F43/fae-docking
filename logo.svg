@@ -1,0 +1,17 @@
+<!-- Supplies the docking mark used in package branding. -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Docking">
+  <style>
+    .docking-upper-left-pane { fill: var(--logo-docking-upper-left-pane, #5540C3); }
+    .docking-upper-right-pane { fill: var(--logo-docking-upper-right-pane, #5540C3); }
+    .docking-lower-pane { fill: var(--logo-docking-lower-pane, #947DF5); }
+    @media (prefers-color-scheme: dark) {
+      .docking-upper-left-pane { fill: var(--logo-docking-upper-left-pane, #7961EF); }
+      .docking-upper-right-pane { fill: var(--logo-docking-upper-right-pane, #7961EF); }
+      .docking-lower-pane { fill: var(--logo-docking-lower-pane, #B5A4FF); }
+    }
+  </style>
+  <path d="M 18 8 H 25 Q 29 8 29 12 V 26 Q 29 32 23 32 H 12 Q 8 32 8 28 V 18 Q 8 8 18 8 Z" class="docking-upper-left-pane" fill-rule="evenodd" />
+  <path d="M 38 8 H 46 Q 56 8 56 18 V 22 Q 56 26 52 26 H 38 Q 34 26 34 22 V 12 Q 34 8 38 8 Z" class="docking-upper-right-pane" fill-rule="evenodd" />
+  <path d="M 12 37 H 24 Q 29 37 32 34 Q 35 31 41 31 H 52 Q 56 31 56 35 V 46 Q 56 56 46 56 H 18 Q 8 56 8 46 V 41 Q 8 37 12 37 Z" class="docking-lower-pane" fill-rule="evenodd" />
+</svg>

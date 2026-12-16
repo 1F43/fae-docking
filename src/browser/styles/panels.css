@@ -1,0 +1,106 @@
+/** Controls responsive layout, overflow, and layout for panels. */
+
+.ui-panel-host {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  max-width: none;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--ui-panel-surface);
+  z-index: 1;
+}
+/* The stable panel host shares the frame's bounds. Clip its contents inside the frame border. */
+.ui-panel-host:not(:modal):not([data-floating]):not([data-flyout]) {
+  border: var(--dock-border-width, var(--dock-panel-border-width, var(--border-width))) solid transparent;
+  background: transparent;
+  padding-top: var(--ui-panel-tab-inset, var(--dock-tab-height));
+  pointer-events: none;
+  clip-path: inset(
+    var(--dock-border-width, var(--dock-panel-border-width, var(--border-width))) round var(--dock-inner-radius)
+  );
+}
+.ui-browser-dock .ui-panel-host[data-header-position='bottom']:not(:modal):not([data-floating]):not([data-flyout]) {
+  padding-top: 0;
+  padding-bottom: var(--ui-panel-tab-inset, var(--dock-tab-height));
+}
+.ui-panel-host[data-tab-leaving] {
+  pointer-events: none;
+}
+.ui-panel-host[data-floating]:is([data-tab-leaving], [data-tab-entering]) { background: transparent; }
+.ui-panel-host[data-floating]:is([data-tab-leaving], [data-tab-entering]) :is(.ui-panel-body, .ui-detached-header) {
+  background: var(--ui-panel-surface);
+}
+.ui-panel-host[data-tab-leaving] > header { visibility: hidden; }
+.ui-panel-host[data-tab-leaving] .ui-panel-body { pointer-events: none; }
+.ui-panel-host[open], .ui-panel-host[data-tab-leaving] {
+  display: flex;
+  flex-direction: column;
+}
+.ui-panel-host:not([open], [data-tab-leaving]) {
+  display: none;
+}
+.ui-browser-dock .ui-panel-host[open][data-ui-highlight]:is([data-floating], [data-flyout], :modal) {
+  box-shadow: var(--dock-arrival-shadow);
+}
+.ui-panel-host:modal {
+  position: fixed;
+  inset: 0 !important;
+  margin: auto;
+  width: min(var(--ui-dialog-width, var(--dock-dialog-width)), calc(100vw - var(--dock-dialog-clearance-x))) !important;
+  height: min(var(--ui-dialog-height, var(--dock-dialog-height)), calc(100dvh - var(--dock-dialog-clearance-y))) !important;
+  background: var(--dialog-panel-bg, var(--ui-panel-surface));
+  box-shadow: var(--dialog-shadow, var(--surface-elevation, var(--shadow-xl, var(--ui-card-shadow))));
+  border: var(--border-width) solid var(--dialog-panel-border, var(--ui-panel-border));
+  outline: none;
+  border-radius: var(--ui-card-radius);
+}
+.ui-panel-host:modal[data-dialog-size='compact'] {
+  --ui-dialog-width: var(--dock-dialog-compact-width);
+  --ui-dialog-height: var(--dock-dialog-compact-height);
+}
+.ui-panel-host:modal[data-dialog-size='expansive'] {
+  --ui-dialog-width: 100vw;
+  --ui-dialog-height: 100dvh;
+}
+@media (max-width: 900px), (max-height: 640px) {
+  .ui-panel-host:modal {
+    width: calc(100vw - 2 * var(--space-10)) !important;
+    height: calc(100dvh - 2 * var(--space-10)) !important;
+  }
+}
+.ui-panel-host::backdrop {
+  background: var(--dialog-overlay-bg, color-mix(in srgb, var(--ui-workspace) 75%, transparent));
+  backdrop-filter: blur(var(--backdrop-blur));
+}
+.ui-panel-body {
+  box-sizing: border-box;
+  padding: var(--dock-panel-padding, var(--ui-panel-option-padding));
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  pointer-events: auto;
+}
+
+.ui-panel-host:is([open], [data-tab-leaving]):is([data-floating], [data-flyout], :modal):is([data-header-position='left'], [data-header-position='right']) {
+  container-type: size;
+  padding-inline-start: var(--dock-tab-height);
+}
+.ui-panel-host:is([open], [data-tab-leaving]):is([data-floating], [data-flyout], :modal)[data-header-position='right'] {
+  padding-inline: 0 var(--dock-tab-height);
+}
+.ui-panel-host > .ui-group-header:is([data-header-position='left'], [data-header-position='right']) {
+  position: absolute;
+  width: 100cqh;
+  transform-origin: top left;
+}
+.ui-panel-host > .ui-group-header[data-header-position='left'] { top: 100%; left: 0; transform: rotate(-90deg); }
+.ui-panel-host > .ui-group-header[data-header-position='right'] { top: 0; left: 100%; transform: rotate(90deg); }

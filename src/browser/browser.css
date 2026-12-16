@@ -1,0 +1,13 @@
+/** Loads motion, scroll, and accordion styles used by this entry point. */
+
+@import '@fae-suite/core/motion.css';
+@import '@fae-suite/core/scroll.css';
+@import '@fae-suite/core/disclosure.css';
+@import '../styles/styles.css';
+@import './styles/workspace.css';
+@import './styles/panels.css';
+@import './styles/dividersAndDropTargets.css';
+@import './styles/tabsAndMenus.css';
+@import './styles/floatingPanels.css';
+@import './styles/barsAndFlyouts.css';
+@import './styles/resizeAndLayout.css';

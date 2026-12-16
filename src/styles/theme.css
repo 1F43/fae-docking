@@ -1,0 +1,48 @@
+/** Defines theme properties used by docking controls. */
+
+@import '@fae-suite/core/theme.css';
+
+@property --dock-tab-height { syntax: '<length>'; inherits: true; initial-value: 31px; }
+@property --dock-group-size { syntax: '<length>'; inherits: true; initial-value: 24px; }
+@property --dock-gap { syntax: '<length>'; inherits: true; initial-value: 4px; }
+@property --dock-padding { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --dock-panel-padding { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+@layer ui-defaults {
+  :where(:root) {
+    --dock-gap: var(--space-2);
+    --dock-group-size: var(--control-size-small);
+    --dock-workspace-height: 70vh;
+    --dock-resize-hit-size: 6px;
+    --dock-handle-min-height: 10px;
+    --dock-guide-size: 32px;
+    --dock-label-max-width: 9em;
+    --dock-dialog-width: 1120px;
+    --dock-dialog-height: 820px;
+    --dock-dialog-clearance-x: 112px;
+    --dock-dialog-clearance-y: 96px;
+    --dock-dialog-compact-width: 680px;
+    --dock-dialog-compact-height: 760px;
+    --dock-arrival-shadow-default:
+      0 0 7px 1px color-mix(in srgb, var(--border-color) 30%, transparent),
+      0 4px 12px 1px color-mix(in srgb, var(--border-color) 36%, transparent);
+    --dock-picker-shadow-default:
+      inset 0 3px 8px -3px color-mix(in srgb, var(--shadow-color) 30%, transparent),
+      inset 0 6px 22px -7px color-mix(in srgb, var(--accent-color) 5%, color-mix(in srgb, var(--shadow-color) 32%, transparent));
+    --dock-modal-width: min(900px, 90vw);
+    --dock-modal-height: min(650px, 85vh);
+    --dock-empty-size: 35%;
+    --dock-empty-opacity: .45;
+    --dock-empty-hover-opacity: .85;
+    --dock-drag-dot-size: 3px;
+    --dock-drop-min-height: 60px;
+    --dock-drop-z-index: 98;
+    --dock-group-drop-z-index: 4;
+    --dock-dialog-z-index: 1000;
+    --dock-edge-rail-z-index: 12;
+    --dock-floating-z-index: 20;
+    --dock-flyout-z-index: 100001;
+    --dock-workspace-drop-z-index: calc(var(--dock-flyout-z-index) + 1);
+    --dock-guides-z-index: calc(var(--dock-flyout-z-index) + 2);
+  }
+}

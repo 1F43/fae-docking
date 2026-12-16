@@ -1,0 +1,56 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for splitter. */
+
+@import '@fae-suite/core/splitter.css';
+.dock-aligned-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 11; overflow: hidden; }
+.dock-splitter[data-segmented] { visibility: hidden; pointer-events: none; }
+.dock-local-separator { position: absolute; z-index: 0; pointer-events: auto; }
+.dock-splitter[data-dock-boundary] > div { opacity: 0; }
+.dock-splitter[data-dock-boundary]:not([aria-disabled='true']):not([data-active]):is(:hover, :focus-visible) > div { opacity: var(--disabled-opacity); }
+.dock-splitter[data-dock-boundary][data-active] > div { opacity: 1; }
+[data-dock-resizing] .dock-splitter[data-dock-boundary]:not([data-active]):is(:hover, :focus-visible) > div { opacity: 0; }
+.dock-group-guide { position: absolute; display: none; align-items: center; justify-content: center; pointer-events: none; }
+.dock-aligned-grip:not([data-resizing]):has(> .dock-splitter:not([aria-disabled='true']):is(:hover, :focus-visible)) > .dock-group-guide { display: flex; opacity: var(--disabled-opacity); }
+.dock-aligned-grip[data-resizing] > .dock-group-guide { display: flex; opacity: 1; }
+:is(body[data-ui-splitter-active], .ui-browser-dock[data-dock-resizing]) .dock-aligned-grip:not([data-resizing]) > .dock-group-guide { display: none; }
+.dock-group-guide::after {
+  content: ''; width: var(--splitter-segment-width); height: calc(100% - var(--dock-group-size, var(--control-size-small))); border-radius: var(--radius-small);
+  background: linear-gradient(to bottom, transparent, var(--ui-resize-highlight, var(--splitter-active-color, var(--accent-color))) 40%, var(--ui-resize-highlight, var(--splitter-active-color, var(--accent-color))) 60%, transparent);
+}
+.dock-aligned-grip[data-axis='horizontal'] > .dock-group-guide::after {
+  width: calc(100% - var(--dock-group-size, var(--control-size-small))); height: var(--splitter-segment-width);
+  background: linear-gradient(to right, transparent, var(--ui-resize-highlight, var(--splitter-active-color, var(--accent-color))) 40%, var(--ui-resize-highlight, var(--splitter-active-color, var(--accent-color))) 60%, transparent);
+}
+.dock-aligned-grip { position: absolute; z-index: 1; width: 0; height: 0; }
+.dock-aligned-grip > .dock-splitter {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--dock-group-size, var(--splitter-segment-inset));
+  height: var(--dock-group-size, var(--splitter-segment-inset));
+  transform: translate(-50%, -50%);
+  border: var(--border-width) solid var(--ui-panel-border, var(--border-color));
+  border-radius: min(
+    calc(var(--ui-card-radius, var(--card-radius, var(--dock-control-radius, var(--corner-radius)))) / 2),
+    25%
+  );
+  background: var(--ui-panel-surface, var(--surface-secondary));
+  color: var(--ui-tab-muted, var(--text-secondary));
+  cursor: ew-resize;
+  touch-action: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-fast);
+}
+.dock-aligned-grip[data-proximate] > .dock-splitter,
+.dock-aligned-grip > .dock-splitter:is(:focus-visible, [data-active]) { opacity: 1; pointer-events: auto; }
+:is(body[data-ui-splitter-active], .ui-browser-dock[data-dock-resizing]) .dock-aligned-grip > .dock-splitter:not([data-active]) { opacity: 0; pointer-events: none; transition: none; }
+.ui-splitter-grip { width: calc(var(--dock-group-size, var(--control-size-small)) * 5 / 6); height: auto; aspect-ratio: 1; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke-light); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.dock-aligned-grip[data-axis='horizontal'] > .dock-splitter { cursor: ns-resize; }
+.dock-aligned-grip[data-axis='horizontal'] .ui-splitter-grip { transform: rotate(90deg); }
+.dock-aligned-grip > .dock-splitter:is(:hover, :focus-visible, [data-active]) { color: var(--ui-resize-highlight, var(--splitter-active-color, var(--accent-color))); }
+.dock-aligned-grip > .dock-splitter:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring, var(--border-color)); outline-offset: var(--focus-ring-offset); }
+.dock-aligned-grip > .dock-splitter[aria-disabled='true'] { color: var(--ui-tab-muted, var(--text-secondary)); border-color: var(--ui-panel-border, var(--border-color)); cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .dock-aligned-grip > .dock-splitter { transition: none; }
+}

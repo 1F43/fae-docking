@@ -1,0 +1,323 @@
+{
+  "name": "@fae-suite/docking",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-docking.git"
+  },
+  "homepage": "https://github.com/1F43/fae-docking#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-docking/issues"
+  },
+  "private": false,
+  "description": "Dockable panels, tabs and split views with floating windows and persistent layouts.",
+  "license": "MIT",
+  "keywords": [
+    "docking",
+    "split-view",
+    "tabs",
+    "workspace",
+    "typescript",
+    "react",
+    "vue",
+    "angular",
+    "web-components"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "logo.svg",
+    "dist"
+  ],
+  "exports": {
+    "./logo.svg": "./logo.svg",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./styles.css": "./dist/browser.css",
+    "./browser.css": "./dist/browser.css",
+    "./splitter.css": "./dist/splitter.css",
+    "./drop-zones.css": "./dist/drop-zones.css",
+    "./angular": {
+      "types": "./dist/angular/index.d.ts",
+      "import": "./dist/angular/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./element": {
+      "types": "./dist/workspace/element.d.ts",
+      "import": "./dist/workspace/element.js"
+    },
+    "./layout": {
+      "types": "./dist/DockTree.d.ts",
+      "import": "./dist/layout.js"
+    },
+    "./views": {
+      "types": "./dist/browser/layoutViews.d.ts",
+      "import": "./dist/views.js"
+    },
+    "./splitter": {
+      "types": "./dist/splitter/createSplitter.d.ts",
+      "import": "./dist/splitter.js"
+    },
+    "./dock-workspace/react": {
+      "types": "./dist/entries/dock-workspace-react.d.ts",
+      "browser": "./dist/browser/dock-workspace-react.js",
+      "import": "./dist/entries/dock-workspace-react.js"
+    },
+    "./dock-workspace.css": "./dist/browser.css",
+    "./dock-panel-dialog/react": {
+      "types": "./dist/entries/dock-panel-dialog-react.d.ts",
+      "browser": "./dist/browser/dock-panel-dialog-react.js",
+      "import": "./dist/entries/dock-panel-dialog-react.js"
+    },
+    "./dock-panel-dialog.css": "./dist/browser.css",
+    "./gridview/react": {
+      "types": "./dist/entries/gridview-react.d.ts",
+      "browser": "./dist/browser/gridview-react.js",
+      "import": "./dist/entries/gridview-react.js"
+    },
+    "./gridview.css": "./dist/layout-views.css",
+    "./paneview/react": {
+      "types": "./dist/entries/paneview-react.d.ts",
+      "browser": "./dist/browser/paneview-react.js",
+      "import": "./dist/entries/paneview-react.js"
+    },
+    "./paneview.css": "./dist/layout-views.css",
+    "./splitview/react": {
+      "types": "./dist/entries/splitview-react.d.ts",
+      "browser": "./dist/browser/splitview-react.js",
+      "import": "./dist/entries/splitview-react.js"
+    },
+    "./splitview.css": "./dist/layout-views.css",
+    "./splitter/react": {
+      "types": "./dist/entries/splitter-react.d.ts",
+      "browser": "./dist/browser/splitter-react.js",
+      "import": "./dist/entries/splitter-react.js"
+    },
+    "./drop-zone-overlay/react": {
+      "types": "./dist/entries/drop-zone-overlay-react.d.ts",
+      "browser": "./dist/browser/drop-zone-overlay-react.js",
+      "import": "./dist/entries/drop-zone-overlay-react.js"
+    },
+    "./drop-zone-overlay.css": "./dist/drop-zones.css",
+    "./freed-space-zone/react": {
+      "types": "./dist/entries/freed-space-zone-react.d.ts",
+      "browser": "./dist/browser/freed-space-zone-react.js",
+      "import": "./dist/entries/freed-space-zone-react.js"
+    },
+    "./freed-space-zone.css": "./dist/drop-zones.css",
+    "./root-drop-zones/react": {
+      "types": "./dist/entries/root-drop-zones-react.d.ts",
+      "browser": "./dist/browser/root-drop-zones-react.js",
+      "import": "./dist/entries/root-drop-zones-react.js"
+    },
+    "./root-drop-zones.css": "./dist/drop-zones.css",
+    "./panel-instance-mount/react": {
+      "types": "./dist/entries/panel-instance-mount-react.d.ts",
+      "browser": "./dist/browser/panel-instance-mount-react.js",
+      "import": "./dist/entries/panel-instance-mount-react.js"
+    },
+    "./panel-instance-mount.css": "./dist/browser.css",
+    "./tab-bar/react": {
+      "types": "./dist/entries/tab-bar-react.d.ts",
+      "browser": "./dist/browser/tab-bar-react.js",
+      "import": "./dist/entries/tab-bar-react.js"
+    },
+    "./tab-bar.css": "./dist/browser.css",
+    "./locale-provider/react": {
+      "types": "./dist/entries/locale-provider-react.d.ts",
+      "browser": "./dist/browser/locale-provider-react.js",
+      "import": "./dist/entries/locale-provider-react.js"
+    },
+    "./locale-provider.css": "./dist/browser.css",
+    "./panel-close-guard-provider/react": {
+      "types": "./dist/entries/panel-close-guard-provider-react.d.ts",
+      "browser": "./dist/browser/panel-close-guard-provider-react.js",
+      "import": "./dist/entries/panel-close-guard-provider-react.js"
+    },
+    "./panel-close-guard-provider.css": "./dist/browser.css",
+    "./panel-instance-provider/react": {
+      "types": "./dist/entries/panel-instance-provider-react.d.ts",
+      "browser": "./dist/browser/panel-instance-provider-react.js",
+      "import": "./dist/entries/panel-instance-provider-react.js"
+    },
+    "./panel-instance-provider.css": "./dist/browser.css",
+    "./panel-visibility-provider/react": {
+      "types": "./dist/entries/panel-visibility-provider-react.d.ts",
+      "browser": "./dist/browser/panel-visibility-provider-react.js",
+      "import": "./dist/entries/panel-visibility-provider-react.js"
+    },
+    "./panel-visibility-provider.css": "./dist/browser.css",
+    "./dock-workspace/angular": {
+      "types": "./dist/entries/dock-workspace-angular.d.ts",
+      "browser": "./dist/browser/dock-workspace-angular.js",
+      "import": "./dist/entries/dock-workspace-angular.js"
+    },
+    "./dock-panel-dialog/angular": {
+      "types": "./dist/entries/dock-panel-dialog-angular.d.ts",
+      "browser": "./dist/browser/dock-panel-dialog-angular.js",
+      "import": "./dist/entries/dock-panel-dialog-angular.js"
+    },
+    "./gridview/angular": {
+      "types": "./dist/entries/gridview-angular.d.ts",
+      "browser": "./dist/browser/gridview-angular.js",
+      "import": "./dist/entries/gridview-angular.js"
+    },
+    "./paneview/angular": {
+      "types": "./dist/entries/paneview-angular.d.ts",
+      "browser": "./dist/browser/paneview-angular.js",
+      "import": "./dist/entries/paneview-angular.js"
+    },
+    "./splitview/angular": {
+      "types": "./dist/entries/splitview-angular.d.ts",
+      "browser": "./dist/browser/splitview-angular.js",
+      "import": "./dist/entries/splitview-angular.js"
+    },
+    "./splitter/angular": {
+      "types": "./dist/entries/splitter-angular.d.ts",
+      "browser": "./dist/browser/splitter-angular.js",
+      "import": "./dist/entries/splitter-angular.js"
+    },
+    "./dock-workspace/vue": {
+      "types": "./dist/entries/dock-workspace-vue.d.ts",
+      "browser": "./dist/browser/dock-workspace-vue.js",
+      "import": "./dist/entries/dock-workspace-vue.js"
+    },
+    "./dock-panel-dialog/vue": {
+      "types": "./dist/entries/dock-panel-dialog-vue.d.ts",
+      "browser": "./dist/browser/dock-panel-dialog-vue.js",
+      "import": "./dist/entries/dock-panel-dialog-vue.js"
+    },
+    "./gridview/vue": {
+      "types": "./dist/entries/gridview-vue.d.ts",
+      "browser": "./dist/browser/gridview-vue.js",
+      "import": "./dist/entries/gridview-vue.js"
+    },
+    "./paneview/vue": {
+      "types": "./dist/entries/paneview-vue.d.ts",
+      "browser": "./dist/browser/paneview-vue.js",
+      "import": "./dist/entries/paneview-vue.js"
+    },
+    "./splitview/vue": {
+      "types": "./dist/entries/splitview-vue.d.ts",
+      "browser": "./dist/browser/splitview-vue.js",
+      "import": "./dist/entries/splitview-vue.js"
+    },
+    "./splitter/vue": {
+      "types": "./dist/entries/splitter-vue.d.ts",
+      "browser": "./dist/browser/splitter-vue.js",
+      "import": "./dist/entries/splitter-vue.js"
+    },
+    "./dock-workspace/element": {
+      "types": "./dist/entries/dock-workspace-element.d.ts",
+      "browser": "./dist/browser/dock-workspace-element.js",
+      "import": "./dist/entries/dock-workspace-element.js"
+    },
+    "./splitter/element": {
+      "types": "./dist/entries/splitter-element.d.ts",
+      "browser": "./dist/browser/splitter-element.js",
+      "import": "./dist/entries/splitter-element.js"
+    },
+    "./dock-workspace": {
+      "types": "./dist/entries/dock-workspace-dom.d.ts",
+      "browser": "./dist/browser/dock-workspace-dom.js",
+      "import": "./dist/entries/dock-workspace-dom.js"
+    },
+    "./gridview": {
+      "types": "./dist/entries/gridview-dom.d.ts",
+      "browser": "./dist/browser/gridview-dom.js",
+      "import": "./dist/entries/gridview-dom.js"
+    },
+    "./paneview": {
+      "types": "./dist/entries/paneview-dom.d.ts",
+      "browser": "./dist/browser/paneview-dom.js",
+      "import": "./dist/entries/paneview-dom.js"
+    },
+    "./splitview": {
+      "types": "./dist/entries/splitview-dom.d.ts",
+      "browser": "./dist/browser/splitview-dom.js",
+      "import": "./dist/entries/splitview-dom.js"
+    },
+    "./views.css": "./dist/layout-views.css"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./dist/chunk-*.js",
+    "./dist/workspace/element.js",
+    "./dist/browser/*.js"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=20.3 <23",
+    "@angular/core": ">=20.3 <23",
+    "react": ">=18 <20",
+    "react-dom": ">=18 <20",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@angular/common": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@angular/common": "~20.3.0",
+    "@angular/compiler": "~20.3.0",
+    "@angular/compiler-cli": "~20.3.0",
+    "@angular/core": "~20.3.0",
+    "@angular/platform-browser": "~20.3.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "esbuild": "^0.27.7",
+    "jsdom": "^29.0.1",
+    "playwright-core": "^1.65.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "vue": "^3.5.47"
+  },
+  "scripts": {
+    "benchmark": "npm run build && node benchmarks/tree.mjs",
+    "benchmark:render": "npm run build && node benchmarks/render.mjs",
+    "test:package": "npm run build && node test/package/check.mjs",
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "npm run build && node test/browser/frameworks.mjs && node test/browser/workspace-parity.mjs && node test/browser/workspace-api.mjs && node test/browser/native-popouts.mjs && node test/browser/floating-splits.mjs && node test/browser/touch-docking.mjs && node test/browser/workspace-regressions.mjs && node test/browser/adapter-contract.mjs && node test/browser/linked-workspaces.mjs",
+    "check:package": "npm run test:package",
+    "check:source": "node scripts/check-source.mjs",
+    "prebuild": "node scripts/check-source.mjs",
+    "pretest": "node scripts/check-source.mjs",
+    "postbuild": "node scripts/check-source.mjs --output"
+  },
+  "dependencies": {
+    "@fae-suite/core": "^0.1.0"
+  }
+}

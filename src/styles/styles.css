@@ -1,0 +1,32 @@
+/** Loads the docking styles and defines rules shared by workspace surfaces. */
+
+@import '@fae-suite/core/scroll.css';
+@import './splitter.css';
+@import './drop-zones.css';
+
+.ui-dock {
+  --dock-highlight: var(--selection-background);
+  font: var(--font-size) var(--font-family-base);
+  color: var(--text-primary);
+}
+.dock-leaf { position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; min-height: 0; box-sizing: border-box; background: var(--surface-secondary); border: var(--border-width) solid var(--border-color); border-radius: var(--corner-radius); overflow: hidden; }
+.ui-tab-scroll-frame { position: relative; display: flex; flex: 1; min-width: 0; }
+.dock-tabs { display: flex; flex: 1; min-width: 0; overflow-x: auto; }
+.dock-header button:not(:where(.ui-scroll-arrow)) { color: inherit; background: transparent; border: 0; cursor: pointer; font: inherit; }
+.dock-empty-prompt {
+  display: grid;
+  place-items: center;
+  width: var(--dock-empty-size);
+  height: var(--dock-empty-size);
+  opacity: var(--dock-empty-opacity);
+  transition: opacity var(--motion-fast) var(--motion-easing);
+  cursor: pointer;
+}
+.dock-empty-prompt:hover { opacity: var(--dock-empty-hover-opacity); }
+.dock-empty-add { padding: var(--space-4) var(--space-6); color: inherit; background: transparent; border: var(--border-width) solid var(--border-color); border-radius: var(--corner-radius); cursor: pointer; font: inherit; }
+:where(.ui-dock) :focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring, var(--border-color)); outline-offset: calc(-1 * var(--focus-ring-offset)); }
+.dock-tab:hover, .dock-header button:not(:where(.ui-scroll-arrow)):hover { background: var(--clr-surface-a40); }
+.dock-dialog-overlay { position: fixed; inset: 0; z-index: var(--dock-dialog-z-index); display: grid; place-items: center; background: var(--dialog-overlay-bg); }
+.dock-dialog { width: var(--dock-modal-width); height: var(--dock-modal-height); display: flex; flex-direction: column; background: var(--surface-secondary); color: var(--text-primary); border: var(--border-width) solid var(--border-color); border-radius: var(--button-radius); font: var(--font-size) var(--font-family-base); }
+.dock-dialog-header { display: flex; justify-content: space-between; align-items: center; padding: var(--panel-padding); border-bottom: var(--border-width) solid var(--border-color); }
+.dock-dialog-content { flex: 1; display: flex; min-height: 0; overflow: hidden; }

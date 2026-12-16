@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "experimentalDecorators": true,
+    "rootDir": "src",
+    "outDir": "node_modules/.cache/ui-angular",
+    "target": "ES2022"
+  },
+  "include": [
+    "src/angular/index.ts",
+    "src/workspace/styles.d.ts"
+  ],
+  "angularCompilerOptions": {
+    "compilationMode": "partial",
+    "strictTemplates": true
+  }
+}

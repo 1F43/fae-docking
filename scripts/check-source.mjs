@@ -18,6 +18,7 @@ if (!process.argv.includes('--output')) ignored.add('dist');
 
 function check(file, line, number) {
   const clean = line.replaceAll('\\/', '/').replace(repository, '').replace(reference, '')
+    .replaceAll('](https://1f43.github.io/' + brand + '-suite-showcase/', '](/')
     .replaceAll('/' + brand + '-ui/', '/')
     .replaceAll('/' + brand + '-docking.git', '/');
   const words = clean.replace(/\b(?:[A-Z]{2} ){10,}/g, '').replaceAll('_', ' ');

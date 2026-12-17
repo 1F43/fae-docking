@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | `npm install @fae-suite/docking` | `pnpm add @fae-suite/docking` | `yarn add @fae-suite/docking` | `bun add @fae-suite/docking` |
 
-[Workspace API](https://github.com/1F43/fae-suite-showcase/blob/main/docking/catalog/docs/workspace-api.md) · [Playground guide](https://github.com/1F43/fae-suite-showcase/blob/main/docking/README.md)
+[Workspace API](https://1f43.github.io/fae-suite-showcase/docking/workspace-api/) · [Playground](https://1f43.github.io/fae-suite-showcase/docking/playground.html)
 
 ## Open an editor and outline
 

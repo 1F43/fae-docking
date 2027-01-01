@@ -306,7 +306,7 @@
     "benchmark": "npm run build && node benchmarks/tree.mjs",
     "benchmark:render": "npm run build && node benchmarks/render.mjs",
     "test:package": "npm run build && node test/package/check.mjs",
-    "build": "node scripts/sync-packages.mjs && node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
     "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
